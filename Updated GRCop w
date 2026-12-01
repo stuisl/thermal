@@ -1,25 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-RESONANCE GEN 1: GRCop-42 COOLING + NEAR-FACE THERMAL CHECK
-Colab: run this cell first (once per session):
-    !apt-get -qq install -y gfortran
-    !pip install -q rocketcea CoolProp
-
-Channel surface roughness is included (ROUGHNESS below; set 0 for smooth channels):
-  friction factor  -> Haaland (rough pipe), used for channel pressure drop
-  water-side h     -> Dittus-Boelter x roughness enhancement, Gnielinski(f_rough)/Gnielinski(f_smooth)
-
-PART 1  Channel sizing, GRCop-42 bodies (temperature-dependent conductivity)
-PART 2  First 3 mm of each body (no channel) + gasket seat, 7 s firing,
-        at the basis flux, the closest published near-injector flux, and 31 MW/m^2.
-        Also: how close the channels must start for the wall to pass.
-PART 3  Injector face, 36-triplet plate (0.75 / 0.42 mm, jets meet 1.5 mm up):
-        CuCrZr vs 316L stainless worst case
-PART 4  Material trade: GRCop-42 vs A6061-RAM2 vs CuCrZr vs 316L
-
-All inputs: Single Source of Boom (9 Nov 2026), GRCop-42 notes, A6061-RAM2 notes,
-injector study "36 or 48 triplets" (9 Nov 2026). Items marked [verify] need CAD.
-"""
 import math
 import numpy as np
 from CoolProp.CoolProp import PropsSI
@@ -385,3 +363,4 @@ if __name__ == "__main__":
         if RUN[key]:
             print("\n" + "#" * 72 + f"\n# PART {i}: {title}\n" + "#" * 72)
             fn()
+
